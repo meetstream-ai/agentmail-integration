@@ -29,8 +29,8 @@ UID:7kq2m1v0abc@google.com
 ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;CN=Priya Shah:mailto:priya@acme.com
 ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;CN=Sam Lee:mailto:sam@acme.com
 ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION:mailto:notetaker@agentmail.to
-X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij
-DESCRIPTION:Join with Google Meet: https://meet.google.com/abc-defg-hij\n\nWeekly roadmap sync.
+X-GOOGLE-CONFERENCE:https://meet.google.com/qhv-rnzw-ktp
+DESCRIPTION:Join with Google Meet: https://meet.google.com/qhv-rnzw-ktp\n\nWeekly roadmap sync.
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Roadmap sync

@@ -79,8 +79,8 @@ def test_graph_all_day_cancelled_and_series_events():
 
 
 def test_teams_link_found_in_the_body_when_not_an_online_meeting():
-    event = parse_event(outlook_event(onlineMeeting=None, body={"content": "Join: https://acme.zoom.us/j/123456789"}))
-    assert event.meeting_link == "https://acme.zoom.us/j/123456789"
+    event = parse_event(outlook_event(onlineMeeting=None, body={"content": "Join: https://acme.zoom.us/j/95028437166"}))
+    assert event.meeting_link == "https://acme.zoom.us/j/95028437166"
 
 
 def test_connecting_an_outlook_calendar(h):

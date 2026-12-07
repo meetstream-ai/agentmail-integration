@@ -124,7 +124,7 @@ def test_join_from_an_invite_email(env):
     result = env.call("join_meeting_from_email", inbox_id=INBOX, message_id="<m1@acme.com>")
 
     [bot] = env.created
-    assert bot["meeting_link"] == "https://meet.google.com/abc-defg-hij"
+    assert bot["meeting_link"] == "https://meet.google.com/qhv-rnzw-ktp"
     assert bot["join_at"] == "2026-10-20T14:00:00+00:00"
     assert bot["recording_config"]["retention"] == {"type": "timed", "hours": 24}
     assert bot["video_required"] is False
@@ -157,7 +157,7 @@ def test_inline_invite_in_the_raw_email(env):
 
 
 def test_a_bare_link_joins_now(env):
-    env.email("<m1@acme.com>", text="Join? https://acme.zoom.us/j/123456789")
+    env.email("<m1@acme.com>", text="Join? https://acme.zoom.us/j/95028437166")
     result = env.call("join_meeting_from_email", inbox_id=INBOX, message_id="<m1@acme.com>")
     assert "join_at" not in env.created[0] and result.join_at is None
 
@@ -183,8 +183,8 @@ def test_senders_can_be_restricted():
         ),
         (lambda s: s.replace("20261020T1", "20261013T1"), "already ended"),
         (
-            lambda s: s.replace("X-GOOGLE-CONFERENCE:https://meet.google.com/abc-defg-hij\n", "").replace(
-                "Join with Google Meet: https://meet.google.com/abc-defg-hij", "Room 4"
+            lambda s: s.replace("X-GOOGLE-CONFERENCE:https://meet.google.com/qhv-rnzw-ktp\n", "").replace(
+                "Join with Google Meet: https://meet.google.com/qhv-rnzw-ktp", "Room 4"
             ),
             "no Zoom",
         ),
@@ -243,12 +243,12 @@ def test_an_updated_invite_replaces_the_waiting_bot(env):
 def test_join_a_link_now_or_later(env):
     later = env.call(
         "join_meeting",
-        meeting_link="https://meet.google.com/abc-defg-hij",
+        meeting_link="https://meet.google.com/qhv-rnzw-ktp",
         join_at="2026-10-20T14:00:00Z",
         title="Sync",
     )
     assert later.join_at == "2026-10-20T14:00:00+00:00" and env.created[0]["custom_attributes"] == {"title": "Sync"}
-    env.call("join_meeting", meeting_link="https://meet.google.com/abc-defg-hij", join_at="2026-10-14T11:00:00Z")
+    env.call("join_meeting", meeting_link="https://meet.google.com/qhv-rnzw-ktp", join_at="2026-10-14T11:00:00Z")
     assert "join_at" not in env.created[1]  # a time already passed means now
     with pytest.raises(ValueError):
         env.call("join_meeting", meeting_link="https://example.com/not-a-meeting")

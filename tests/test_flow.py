@@ -139,7 +139,7 @@ def test_invite_schedules_bot_and_confirms(h):
     assert h.email("<m1@acme.com>", ics=GOOGLE_ICS).status_code == 200
 
     [bot] = h.created
-    assert bot["meeting_link"] == "https://meet.google.com/abc-defg-hij"
+    assert bot["meeting_link"] == "https://meet.google.com/qhv-rnzw-ktp"
     assert bot["join_at"] == "2026-10-20T14:00:00+00:00"
     assert bot["callback_url"].startswith("https://agent.example/webhooks/meetstream/")
     [reply] = h.replies
@@ -204,9 +204,9 @@ def test_cancellation_cancels_the_bot(h):
 
 
 def test_bare_link_joins_now(h):
-    h.email("<m1@acme.com>", text="Can you join? https://acme.zoom.us/j/123456789")
+    h.email("<m1@acme.com>", text="Can you join? https://acme.zoom.us/j/95028437166")
     [bot] = h.created
-    assert bot["meeting_link"] == "https://acme.zoom.us/j/123456789"
+    assert bot["meeting_link"] == "https://acme.zoom.us/j/95028437166"
     assert "join_at" not in bot
     assert h.replies[-1]["text"].startswith("Joining")
     # No invite to read the time from: the notes header shows when the bot joined
@@ -502,7 +502,7 @@ def test_all_day_event_asks_for_a_time(h):
 
 
 def test_moving_a_meeting_into_the_past_calls_off_its_bot(h):
-    h.email("<m1@acme.com>", text="Join? https://acme.zoom.us/j/123456789")  # bot joins now
+    h.email("<m1@acme.com>", text="Join? https://acme.zoom.us/j/95028437166")  # bot joins now
     remove = h.router.get(f"{MEETSTREAM}/bots/bot-1/remove_bot").respond(json={})
     past = (
         GOOGLE_ICS.replace("UID:7kq2m1v0abc@google.com", "UID:adhoc:<m1@acme.com>")
@@ -552,7 +552,7 @@ def test_notes_for_an_email_without_a_subject_get_a_subject_of_their_own(h):
     h.router.post(f"{AGENTMAIL}/send").mock(
         side_effect=lambda r: sent.append(json.loads(r.content)) or httpx.Response(200, json={"message_id": "n1"})
     )
-    h.email("<m1@acme.com>", text="https://acme.zoom.us/j/123456789", subject=None)
+    h.email("<m1@acme.com>", text="https://acme.zoom.us/j/95028437166", subject=None)
     assert h.replies[-1]["text"].startswith('Joining "Zoom meeting" now.')
     _transcript_mocks(h)
     h.client.post(f"/webhooks/meetstream/{_token(h)}", json={"bot_event": "transcription.processed", "bot_id": "bot-1"})
@@ -562,7 +562,7 @@ def test_notes_for_an_email_without_a_subject_get_a_subject_of_their_own(h):
 
 
 def test_bare_link_notes_show_when_the_bot_joined(h):
-    h.email("<m1@acme.com>", text="Can you join? https://acme.zoom.us/j/123456789")
+    h.email("<m1@acme.com>", text="Can you join? https://acme.zoom.us/j/95028437166")
     _transcript_mocks(h)
     h.client.post(f"/webhooks/meetstream/{_token(h)}", json={"bot_event": "transcription.processed", "bot_id": "bot-1"})
     header = h.replies[-1]["text"].split("\n\nSummary:")[0]
