@@ -36,7 +36,7 @@ def event(**overrides):
         "ical_uid": "gcal-123@google.com",
         "start_time": "2026-10-20T10:00:00-04:00",
         "end_time": "2026-10-20T10:30:00-04:00",
-        "meeting_url": "https://meet.google.com/abc-defg-hij",
+        "meeting_url": "https://meet.google.com/qhv-rnzw-ktp",
         "is_deleted": False,
         "raw": {
             "summary": "Design review #notetaker",
@@ -111,7 +111,7 @@ def test_upcoming_calendar_meeting_gets_a_bot(h):
     calendar(h, event())
     sync(h)
     [bot] = h.created
-    assert bot["meeting_link"] == "https://meet.google.com/abc-defg-hij"
+    assert bot["meeting_link"] == "https://meet.google.com/qhv-rnzw-ktp"
     assert bot["join_at"] == "2026-10-20T14:00:00+00:00"
     meeting = h.meeting("gcal-123@google.com")
     assert meeting.source == "calendar" and meeting.status == "scheduled"

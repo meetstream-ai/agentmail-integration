@@ -14,7 +14,7 @@ def test_google_invite():
     # 10:00 New York (EDT) is 14:00 UTC
     assert invite.start == datetime(2026, 10, 20, 14, 0, tzinfo=timezone.utc)
     assert invite.end == datetime(2026, 10, 20, 14, 30, tzinfo=timezone.utc)
-    assert invite.meeting_link == "https://meet.google.com/abc-defg-hij"
+    assert invite.meeting_link == "https://meet.google.com/qhv-rnzw-ktp"
     assert invite.organizer == "priya@acme.com"
     assert invite.attendees == ["priya@acme.com", "sam@acme.com", "notetaker@agentmail.to"]
     assert not invite.cancelled and not invite.recurring
@@ -47,10 +47,10 @@ def test_all_day_event_has_no_start_time():
 
 
 def test_link_finder_trims_email_punctuation():
-    assert find_meeting_link('Join at <a href="https://meet.google.com/abc-defg-hij">here</a>.') == (
-        "https://meet.google.com/abc-defg-hij"
+    assert find_meeting_link('Join at <a href="https://meet.google.com/qhv-rnzw-ktp">here</a>.') == (
+        "https://meet.google.com/qhv-rnzw-ktp"
     )
-    assert find_meeting_link("Zoom: https://acme.zoom.us/j/123456789.") == "https://acme.zoom.us/j/123456789"
+    assert find_meeting_link("Zoom: https://acme.zoom.us/j/95028437166.") == "https://acme.zoom.us/j/95028437166"
     assert find_meeting_link("no link here", None) is None
 
 
